@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Watch Party — Full",
+  "version": "1.0.0",
+  "description": "Full Scener-like Watch Together with A/V and Hotstar adapter",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["scripting", "activeTab", "storage", "tabs"],
+  "host_permissions": ["*://*/*"],
+  "action": { "default_title": "Watch Party", "default_popup": "popup.html" },
+  "background": { "service_worker": "dist/background.js" },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [{
+    "resources": ["dist/*.js", "icons/*"],
+    "matches": ["<all_urls>"]
+  }]
+}
